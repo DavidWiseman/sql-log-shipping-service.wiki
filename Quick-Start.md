@@ -1,3 +1,4 @@
+* Review the [Prerequisites](../Prerequisites)
 * Extract the application binary files. 
 
     e.g. `C:\sql-log-shipping-service`
