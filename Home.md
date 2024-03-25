@@ -1,1 +1,3 @@
-Welcome to the sql-log-shipping-service wiki!
+Log Shipping Service for SQL Server
+
+👉[Get started here](../Quick-Start)
