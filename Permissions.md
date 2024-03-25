@@ -1,5 +1,3 @@
-## Permissions
-
 The service account requires the following permissions:
 
 * **dbcreator** Role membership
