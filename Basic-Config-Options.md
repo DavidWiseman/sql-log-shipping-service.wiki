@@ -11,7 +11,7 @@ A connection string for the server where you want the log files to be restored.
 
 ### LogFilePath
 
-The path where your transaction log backups are located.  This should have a `{DatabaseName}` token which will be replaced by the name of the database.  The service will run the [GetDatabases](blob/main/SQL/GetDatabases.sql) query to get a list of databases that are in a restoring or standby state.  It will loop through each database looking for log backups that have occurred since the last restore.  The `{DatabaseName}` token is replaced with the name of the database been restored.
+The path where your transaction log backups are located.  This should have a `{DatabaseName}` token which will be replaced by the name of the database.  The service will run the [GetDatabases](../blob/main/SQL/GetDatabases.sql) query to get a list of databases that are in a restoring or standby state.  It will loop through each database looking for log backups that have occurred since the last restore.  The `{DatabaseName}` token is replaced with the name of the database been restored.
 
 ```json
   "Config": {
