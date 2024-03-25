@@ -1,5 +1,3 @@
-## Logging
-
 [Serilog](https://serilog.net/) is used for logging.  In most cases, you shouldn't need to modify this section of the config file.
 
 ```json
