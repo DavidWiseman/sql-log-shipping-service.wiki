@@ -35,3 +35,20 @@ CREATE CREDENTIAL [https://<storageaccount>.blob.core.windows.net/<containername
 
 This allows us to restore the backups stored in the blob container.  We will also need the shared access token later for the **SASToken** config section.  This allows the tool to enumerate the files in the blob container.
 
+## Source/Target SQL Instances
+
+The target SQL instance version should be the same or newer than the source instance.  It's not possible to log ship to an older version of SQL Server.  It's possible to log ship to a newer version of SQL Server which is typically used as part of a migration strategy.  If you are log shipping to a newer version:
+
+* [Standby](../wiki/Standby) option isn't supported.  There will be no way to read from the database without recovering it (which will prevent any further log restores)
+* If you need to fail over, you won't be able to restore logs back in the other direction to support a fail back.  You would need to upgrade the source instance version first.
+* Moving to a different SQL version in an unplanned disaster recovery scenario adds additional risk to the process.
+
+If you are log shipping for disaster recovery purposes, consider using the same configuration options on both instances.  There are also many other things to consider:
+
+* Agent jobs
+* Logins
+* Application failover
+* Testing & Documentation
+* Load Capacity
+* ...
+
