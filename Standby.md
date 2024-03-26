@@ -13,3 +13,5 @@ If users are able to query the log shipped databases, their connections can prev
     //...
   }
 ```
+
+ℹ️ Standby is only supported if the target instance is the same version as the source instance.
