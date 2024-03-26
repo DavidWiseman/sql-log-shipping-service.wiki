@@ -32,12 +32,11 @@ WHERE (D.state = 1 OR D.is_in_standby=1)
 ORDER BY t.backup_finish_date;
 ```
 
-If you have issues with log shipping, check the **Logs** folder.  If you don't have any logs it's possible that the service account doesn't have permissions to write to the application folder.  Check the permissions on the folder.  You can also try running the application directly where it will output it's logs to the console.  
-
 ## Troubleshooting Checklist
 
-Some common issue to check for new configurations:
-
+* Check **Logs** folder.  
+*The application writes detailed logs so you can see exactly what the service is doing. If you don't have any logs it's possible that the service account doesn't have permissions to write to the application folder.  Check the permissions on the folder.  You can also try running the application directly where it will output it's logs to the console.*
+* *LogShippingService.exe* can also be run from the console for troubleshooting purposes.
 * [Check permissions](#permissions)
 * Check the [config](docs/config.md) file is valid.  Ensure all `\` in paths are replaced with `\\`.  It's also easy to miss commas etc.
 
