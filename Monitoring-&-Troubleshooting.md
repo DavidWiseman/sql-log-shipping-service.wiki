@@ -37,7 +37,7 @@ ORDER BY t.backup_finish_date;
 * Check **Logs** folder.  
 *The application writes detailed logs so you can see exactly what the service is doing. If you don't have any logs it's possible that the service account doesn't have permissions to write to the application folder.  Check the permissions on the folder.  You can also try running the application directly where it will output it's logs to the console.*
 * *LogShippingService.exe* can also be run from the console for troubleshooting purposes.
-* [Check permissions](#permissions)
+* [Check permissions](../wiki/Permissions)
 * Check the [config](docs/config.md) file is valid.  Ensure all `\` in paths are replaced with `\\`.  It's also easy to miss commas etc.
 
 ## Logging
