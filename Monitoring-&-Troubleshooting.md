@@ -1,3 +1,5 @@
+## Monitoring 
+
 It's important to monitor your log shipping.  The standard transaction log shipping status report isn't available with custom log shipping implementations.  [DBA Dash](https://dbadash.com/) has log shipping monitoring that will work with custom log shipping implementations like this.  You can query the msdb history tables instead to check the health of your log shipping.  e.g.
 
 ```sql
@@ -32,7 +34,42 @@ ORDER BY t.backup_finish_date;
 
 If you have issues with log shipping, check the **Logs** folder.  If you don't have any logs it's possible that the service account doesn't have permissions to write to the application folder.  Check the permissions on the folder.  You can also try running the application directly where it will output it's logs to the console.  
 
+## Troubleshooting Checklist
+
 Some common issue to check for new configurations:
 
 * [Check permissions](#permissions)
 * Check the [config](docs/config.md) file is valid.  Ensure all `\` in paths are replaced with `\\`.  It's also easy to miss commas etc.
+
+## Logging
+
+[Serilog](https://serilog.net/) is used for logging.  In most cases, you shouldn't need to modify this section of the config file.
+
+```json
+ "Serilog": {
+    "Using": [ "Serilog.Sinks.Console", "Serilog.Sinks.File" ],
+    "MinimumLevel": "Debug",
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj} <{ThreadId}>{NewLine}{Exception}"
+        }
+      },
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Logs/log-.txt",
+          "rollingInterval": "Hour",
+          "retainedFileCountLimit": 24,
+          "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj} <{ThreadId}>{NewLine}{Exception}"
+        }
+      }
+    ],
+    "Enrich": [ "FromLogContext", "WithMachineName", "WithThreadId" ],
+    "Properties": {
+      "Application": "LogShippingService"
+    }
+}
+ ```
+
