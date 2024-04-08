@@ -4,7 +4,7 @@ You can also adjust the **Hours** to control when database restores take place (
 
 If users are able to query the log shipped databases, their connections can prevent future restore operations.  The default is to KILL user connections after 60 seconds.  This can be adjusted with **KillUserConnections** and **KillUserConnectionsWithRollbackAfter**.
 
-`LogShippingService.exe --StandbyFileName "D:\Standby\{DatabaseName}_Standby.BAK" --Hours 0 1 2 3 4 5 6 7 8 17 18 19 20 21 22 23 --KillUserConnections true --KillUserConnectionsWithRollBackAfter 60`
+`LogShippingService.exe --StandbyFileName "D:\Standby\{DatabaseName}_Standby.BAK" --Hours 0 1 2 3 4 5 6 7 8 17 18 19 20 21 22 23 --KillUserConnections true --KillUserConnectionsWithRollbackAfter 60`
 
 
 ```json
@@ -12,7 +12,7 @@ If users are able to query the log shipped databases, their connections can prev
     "StandbyFileName": "D:\\Standby\\{DatabaseName}_Standby.BAK",
     "Hours": [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23],
     "KillUserConnections": true,
-    "KillUserConnectionsWithRollBackAfter": 60,
+    "KillUserConnectionsWithRollbackAfter": 60,
 ```
 
 ℹ️ Standby is only supported if the target instance is the same version as the source instance.
