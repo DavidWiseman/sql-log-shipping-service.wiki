@@ -5,16 +5,18 @@
 * Configure the service using commandline options.  
 
 UNC Path example:
+
 `LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG"`
 
 *Note: A trailing backslash \ character would be treated as an escape character for the ".  A trailing forward slash is OK for Azure blob paths.*
 
 Azure blob example:
+
 `LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "LOG/SERVERNAME/{DatabaseName}/" --SASToken "?sp=..."`
 
 Use `LogShippingService.exe --help` to see all the available options and review the associated documentation on this wiki.  You can omit any options you don't want to configure/update.
 
-⚠️**Options are CASE sensitive*
+⚠️*Options are CASE sensitive*
 
 *The configuration options are stored in the **appsettings.json** file.  You can also edit the json file directly to configure the service, but using the CLI is recommended.*  
 
